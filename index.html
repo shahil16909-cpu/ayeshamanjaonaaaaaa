@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ayesha ❤️ - Interactive Love Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f0ff, #e6f0ff);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 80px 20px;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Page 1 - Welcome */
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80vh;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #e91e63;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #6a11cb;
+            margin-bottom: 40px;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .start-btn {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+            margin-top: 30px;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(106, 17, 203, 0.4);
+        }
+        
+        /* Floating Hearts Animation */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        /* Page 2 - Thank You with Drawing */
+        .thank-you-page {
+            text-align: center;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto 50px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ffccd5;
+        }
+        
+        .message-box:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b8b, #ffcc00, #6a11cb);
+        }
+        
+        .message-title {
+            color: #e91e63;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .highlight {
+            color: #6a11cb;
+            font-weight: 600;
+        }
+        
+        .emoji {
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+        
+        /* Drawing Canvas */
+        .drawing-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .draw-title {
+            color: #e91e63;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        #drawingCanvas {
+            width: 100%;
+            height: 300px;
+            border: 3px dashed #ff6b8b;
+            border-radius: 10px;
+            background: #fff9fb;
+            cursor: crosshair;
+            margin-bottom: 20px;
+        }
+        
+        .draw-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .draw-btn {
+            background: #ff6b8b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .draw-btn:hover {
+            background: #e91e63;
+            transform: translateY(-3px);
+        }
+        
+        .next-btn {
+            background: linear-gradient(45deg, #ff6b8b, #ffcc00);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
+        }
+        
+        .next-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Page 3 - Sorry with Memory Game */
+        .sorry-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sorry-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .sorry-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 8px solid #ff6b8b;
+        }
+        
+        .sorry-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .sorry-icon {
+            font-size: 3rem;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+        }
+        
+        .sorry-title {
+            color: #e91e63;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .sorry-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Memory Game */
+        .memory-game {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .memory-card {
+            height: 100px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: white;
+            color: #333;
+        }
+        
+        /* Page 4 - Importance with Love Meter */
+        .importance-page {
+            text-align: center;
+        }
+        
+        .importance-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .importance-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .importance-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .importance-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+        }
+        
+        .importance-icon {
+            font-size: 3.5rem;
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .importance-title {
+            color: #e91e63;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Love Meter */
+        .love-meter-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meter {
+            width: 100%;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b8b, #e91e63);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        
+        .meter-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .slider-container {
+            margin: 30px 0;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 20px;
+            -webkit-appearance: none;
+            background: #ffccd5;
+            border-radius: 10px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e91e63;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Page 5 - Cake Ceremony */
+        .cake-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .cake-container {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .cake {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .cake-layer {
+            position: absolute;
+            border-radius: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .layer-bottom {
+            width: 250px;
+            height: 80px;
+            background: linear-gradient(45deg, #ffccd5, #ff8fab);
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .layer-middle {
+            width: 200px;
+            height: 70px;
+            background: linear-gradient(45deg, #ffb3c6, #ff758f);
+            bottom: 70px;
+            z-index: 2;
+        }
+        
+        .layer-top {
+            width: 150px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff8fab, #ff477e);
+            bottom: 130px;
+            z-index: 3;
+        }
+        
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #ffcc00;
+            border-radius: 5px;
+            bottom: 190px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+        }
+        
+        .flame {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #ff9900;
+            border-radius: 50% 50% 20% 20%;
+            bottom: 230px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        /* Cake Knife */
+        .cake-knife {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            background: linear-gradient(90deg, #ccc, #fff, #ccc);
+            border-radius: 5px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            z-index: 10;
+            cursor: grab;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .cake-knife:active {
+            cursor: grabbing;
+        }
+        
+        .knife-handle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #6a11cb;
+            border-radius: 50%;
+            right: -20px;
+            top: -10px;
+        }
+        
+        .cake-cut-line {
+            position: absolute;
+            width: 5px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.8);
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            z-index: 6;
+            display: none;
+        }
+        
+        .cake-message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ffccd5;
+        }
+        
+        .cut-instructions {
+            color: #e91e63;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        /* Page 6 - Final Message with Photo Frame */
+        .final-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .final-message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffccd5;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-title {
+            color: #e91e63;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .final-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        /* Photo Frame */
+        .photo-frame {
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            background: linear-gradient(45deg, #ffccd5, #ff8fab);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e6f0ff, #f9f0ff);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #e91e63;
+            font-size: 1.5rem;
+        }
+        
+        .upload-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.4);
+        }
+        
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: #e91e63;
+            transform: scale(1.3);
+        }
+        
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            background: #c2185b;
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes cutAnimation {
+            0% { left: -100px; }
+            100% { left: 400px; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+       /* Responsive Design */
+        @media (max-width: 768px) {
+            .title { font-size: 3rem; }
+            .subtitle { font-size: 1.2rem; }
+            .message-title { font-size: 2.2rem; }
+            .message-text { font-size: 1.1rem; }
+            .final-title { font-size: 2.5rem; }
+            .final-text { font-size: 1.2rem; }
+            .nav-dots { right: 15px; }
+            .music-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .cake {
+                width: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1rem; }
+            .message-box, .final-message { padding: 25px; }
+            .memory-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Button -->
+    <button class="music-btn" id="musicBtn">
+        <i class="fas fa-music"></i>
+    </button>
+    
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" data-page="1"></div>
+        <div class="dot" data-page="2"></div>
+        <div class="dot" data-page="3"></div>
+        <div class="dot" data-page="4"></div>
+        <div class="dot" data-page="5"></div>
+        <div class="dot" data-page="6"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <!-- Page 1: Welcome -->
+    <section class="page active" id="page1">
+        <div class="container welcome-container">
+            <h1 class="title fade-in">For My Dearest Ayesha ❤️</h1>
+            <p class="subtitle fade-in">A special website just for you, with all the things I want to say but sometimes find hard to express in words.</p>
+            <button class="start-btn fade-in" onclick="nextPage()">
+                Open My Heart <i class="fas fa-heart"></i>
+            </button>
+            <p style="margin-top: 30px; color: #e91e63; font-style: italic; font-size: 1.1rem;">
+                <i class="fas fa-music"></i> Click the music button below to play romantic music
+            </p>
+        </div>
+    </section>
+
+    <!-- Page 2: Thank You with Drawing -->
+    <section class="page" id="page2">
+        <div class="container thank-you-page">
+            <div class="message-box fade-in">
+                <h2 class="message-title">Thank You For 2025</h2>
+                <p class="message-text">
+                    Ayesha, I want to thank you from the bottom of my heart for everything in 2025 
+                    <span class="emoji">💖</span>. Thank you for listening to me, for understanding me, 
+                    for being there when I needed someone the most.
+                </p>
+                <p class="message-text">
+                    You have no idea how much it means to me that you take the time to 
+                    <span class="highlight">listen to what I have to say</span>, 
+                    <span class="highlight">understand my feelings</span>, and 
+                    <span class="highlight">be patient with me</span> even when I'm being difficult.
+                </p>
+                <p class="message-text">
+                    I know I don't always express it well, but your presence in my life has made everything better. 
+                    You've been my comfort, my confidante, and my safe space.
+                </p>
+            </div>
+            
+            <!-- Drawing Section -->
+            <div class="drawing-container fade-in">
+                <h3 class="draw-title">Draw Your Feelings for Me</h3>
+                <p style="color: #666; margin-bottom: 20px; text-align: center;">
+                    Use this canvas to draw something for me. It could be a heart, a message, or anything you want to express!
+                </p>
+                <canvas id="drawingCanvas"></canvas>
+                <div class="draw-controls">
+                    <button class="draw-btn" onclick="changeColor('#ff6b8b')" style="background: #ff6b8b;">Pink</button>
+                    <button class="draw-btn" onclick="changeColor('#6a11cb')" style="background: #6a11cb;">Purple</button>
+                    <button class="draw-btn" onclick="changeColor('#2575fc')" style="background: #2575fc;">Blue</button>
+                    <button class="draw-btn" onclick="changeColor('#ffcc00')" style="background: #ffcc00;">Yellow</button>
+                    <button class="draw-btn" onclick="changeColor('#4CAF50')" style="background: #4CAF50;">Green</button>
+                    <button class="draw-btn" onclick="clearCanvas()" style="background: #333;">Clear</button>
+                    <button class="draw-btn" onclick="increaseBrushSize()" style="background: #666;">Brush +</button>
+                    <button class="draw-btn" onclick="decreaseBrushSize()" style="background: #666;">Brush -</button>
+                </div>
+            </div>
+            
+            <button class="next-btn" onclick="nextPage()">
+                Continue to My Apology <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 3: Sorry with Memory Game -->
+    <section class="page" id="page3">
+        <div class="container sorry-page">
+            <h2 class="message-title fade-in">I'm Sorry</h2>
+            <p class="subtitle fade-in">For all the times I messed up and hurt you</p>
+            
+            <div class="sorry-container">
+                <div class="sorry-card fade-in">
+                    <div class="sorry-icon">
+                        <i class="fas fa-angry"></i>
+                    </div>
+                    <h3 class="sorry-title">For Getting Angry</h3>
+                    <p class="sorry-text">
+                        I'm so sorry for getting angry with you over small things. 
+                        I know it hurts you, and I hate that I do that.
+                    </p>
+                </div>
+                
+                <div class="sorry-card fade-in">
+                    <div class="sorry-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3 class="sorry-title">For Fighting</h3>
+                    <p class="sorry-text">
+                        I'm sorry for picking fights and arguments. 
+                        Sometimes my childishness takes over, and I don't think before I speak.
+                    </p>
+                </div>
+                
+                <div class="sorry-card fade-in">
+                    <div class="sorry-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="sorry-title">For Being Childish</h3>
+                    <p class="sorry-text">
+                        Yes, I admit it - I still have a lot of childishness in me. 
+                        I'm working on growing up, but sometimes I slip back into old habits.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Memory Game -->
+            <div class="memory-game fade-in">
+                <h3 class="draw-title">Our Memory Matching Game</h3>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Match the pairs of hearts! This represents all our beautiful memories together.
+                </p>
+                <div class="memory-grid" id="memoryGrid">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+                <p id="gameStatus" style="margin: 15px 0; font-weight: bold; color: #e91e63;">Find all matching pairs!</p>
+                <button class="draw-btn" onclick="resetMemoryGame()" style="background: #6a11cb; padding: 10px 25px;">
+                    Reset Game
+                </button>
+            </div>
+            
+            <button class="next-btn" onclick="nextPage()">
+                Why You Mean So Much <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 4: Importance with Love Meter -->
+    <section class="page" id="page4">
+        <div class="container importance-page">
+            <h2 class="message-title fade-in">You Are My Everything</h2>
+            <p class="subtitle fade-in">This is why you're the most important person in my life</p>
+            
+            <div class="importance-container">
+                <div class="importance-card fade-in">
+                    <div class="importance-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="importance-title">I Hide Nothing From You</h3>
+                    <p class="sorry-text">
+                        I can't hide anything from you. Everything in my heart and mind, 
+                        I end up sharing with you. You're the only person I can be completely transparent with.
+                    </p>
+                </div>
+                
+                <div class="importance-card fade-in">
+                    <div class="importance-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="importance-title">Most Important Presence</h3>
+                    <p class="sorry-text">
+                        More than anything else in this world, your presence matters to me. 
+                        Just knowing you're there makes everything okay.
+                    </p>
+                </div>
+                
+                <div class="importance-card fade-in">
+                    <div class="importance-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="importance-title">I'll Always Wait For You</h3>
+                    <p class="sorry-text">
+                        Even when you're angry with me, I'll wait for you. 
+                        Because my heart only feels at peace when I'm talking to you, 
+                        when I'm with you.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Love Meter -->
+            <div class="love-meter-container fade-in">
+                <h3 class="draw-title">How Much Do You Mean to Me?</h3>
+                <p style="color: #666; margin-bottom: 20px; text-align: center;">
+                    Slide to see how important you are in my life (Hint: It's always at maximum!)
+                </p>
+                
+                <div class="meter">
+                    <div class="meter-fill" id="meterFill"></div>
+                    <div class="meter-value" id="meterValue">0%</div>
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="0" class="slider" id="loveSlider">
+                </div>
+                
+                <p id="loveMessage" style="color: #e91e63; font-size: 1.3rem; margin-top: 20px; font-weight: bold;">
+                    You mean everything to me! ❤️
+                </p>
+            </div>
+            
+            <button class="next-btn" onclick="nextPage()">
+                Let's Celebrate! <i class="fas fa-birthday-cake"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 5: Cake Ceremony -->
+    <section class="page" id="page5">
+        <div class="container cake-page">
+            <h2 class="message-title fade-in">Let's Start 2026 Together!</h2>
+            <p class="subtitle fade-in">A virtual cake cutting ceremony for our new beginning</p>
+            
+            <div class="cake-container fade-in">
+                <div class="cake">
+                    <div class="cake-layer layer-bottom"></div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-top"></div>
+                    <div class="candle"></div>
+                    <div class="flame" id="flame"></div>
+                    <div class="cake-cut-line" id="cakeCutLine"></div>
+                </div>
+                <!-- Cake Knife -->
+                <div class="cake-knife" id="cakeKnife" draggable="true">
+                    <div class="knife-handle"></div>
+                </div>
+            </div>
+            
+            <div class="cake-message fade-in">
+                <p class="message-text">
+                    Ayesha, I want to start the upcoming year with you by my side. 
+                    I want to live all these beautiful moments with you again - the laughs, 
+                    the conversations, the shared silences, everything.
+                </p>
+                <p class="message-text">
+                    Just like cutting this cake symbolizes a sweet beginning, 
+                    I want to start 2026 with you, creating new memories and cherishing old ones.
+                </p>
+                <p class="cut-instructions">
+                    <i class="fas fa-hand-pointer"></i> Drag the knife to cut the cake!
+                </p>
+            </div>
+<button class="next-btn" onclick="nextPage()">
+                Final Message <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 6: Final Message with Photo Frame -->
+    <section class="page" id="page6">
+        <div class="container final-page">
+            <div class="final-message fade-in">
+                <h2 class="final-title">My Promise to You</h2>
+                <p class="final-text">
+                    Ayesha, you are the most important person in my life. 
+                    More important than anything else. I know I have my flaws - 
+                    the anger, the childishness, the arguments - but I promise I'm working on being better.
+                </p>
+                <p class="final-text">
+                    I want to thank you again for 2025 - for every moment, every conversation, 
+                    every bit of understanding you showed me. And I want to ask you for 2026 - 
+                    let's make it even more beautiful together.
+                </p>
+                <p class="final-text">
+                    No matter what happens, I'll always be here for you. 
+                    Even when you're angry with me, I'll wait. Because my heart only finds its home with you.
+                </p>
+                
+                <!-- Photo Frame -->
+                <div class="photo-frame fade-in">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <i class="fas fa-camera fa-3x"></i>
+                        <p style="margin-top: 15px;">Our Memory Frame</p>
+                        <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                            <i class="fas fa-upload"></i> Upload Our Photo
+                        </button>
+                        <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <p class="final-text" style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: #e91e63; margin-top: 30px;">
+                    With all my love and gratitude,
+                    <br>Always yours
+                </p>
+            </div>
+            
+            <button class="restart-btn" onclick="goToPage(1)">
+                Read Again <i class="fas fa-redo"></i>
+            </button>
+        </div>
+    </section>
+<div style="text-align:center; margin-top:20px;">
+  <p>🎵 Tumhare liye… Lakdi ki Kathi 🤍</p>
+
+  <iframe
+    width="300"
+    height="80"
+    src="https://www.youtube.com/embed/h2h1mS6KXGg"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+    
+
+    <script>
+        // ========== MUSIC SYSTEM ==========
+        const audio = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let musicPlaying = false;
+        
+        audio.volume = 0.4;
+        
+        musicBtn.addEventListener('click', function() {
+            if (musicPlaying) {
+                audio.pause();
+                musicPlaying = false;
+                musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+                musicBtn.style.background = '#6a11cb';
+            } else {
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+                    musicBtn.style.background = '#e91e63';
+                }).catch(error => {
+                    alert("Please allow music to play");
+                    audio.play().then(() => {
+                        musicPlaying = true;
+                        musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+                        musicBtn.style.background = '#e91e63';
+                    });
+                });
+            }
+        });
+        
+        // ========== DRAWING CANVAS ==========
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let currentColor = '#ff6b8b';
+        let brushSize = 5;
+        
+        // Set canvas dimensions
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        // Clear canvas with light pink background
+        ctx.fillStyle = '#fff9fb';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('touchstart', startDrawingTouch);
+        canvas.addEventListener('touchend', stopDrawing);
+        canvas.addEventListener('touchmove', drawTouch);
+        
+        function startDrawing(e) {
+            drawing = true;
+            draw(e);
+        }
+        
+        function stopDrawing() {
+            drawing = false;
+            ctx.beginPath();
+        }
+        
+        function draw(e) {
+            if (!drawing) return;
+            
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+            
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+        
+        // Touch support
+        function startDrawingTouch(e) {
+            e.preventDefault();
+            drawing = true;
+            drawTouch(e);
+        }
+        
+        function drawTouch(e) {
+            if (!drawing) return;
+            
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+            
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+        }
+        
+        function changeColor(color) {
+            currentColor = color;
+        }
+        
+        function clearCanvas() {
+            ctx.fillStyle = '#fff9fb';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        function increaseBrushSize() {
+            brushSize = Math.min(brushSize + 2, 20);
+        }
+        
+        function decreaseBrushSize() {
+            brushSize = Math.max(brushSize - 2, 1);
+        }
+        
+        // ========== MEMORY GAME ==========
+        const memoryCards = ['❤️', '💖', '💕', '💓', '💗', '💘', '💝', '💞'];
+        const gameCards = [...memoryCards, ...memoryCards];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+        
+        function initializeMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            // Shuffle cards
+            gameCards.sort(() => Math.random() - 0.5);
+            
+            gameCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.classList.add('memory-card');
+                cardElement.dataset.index = index;
+                cardElement.dataset.value = card;
+                cardElement.innerHTML = '?';
+                cardElement.addEventListener('click', flipCard);
+                grid.appendChild(cardElement);
+            });
+            
+            matchedPairs = 0;
+            flippedCards = [];
+            canFlip = true;
+            document.getElementById('gameStatus').textContent = 'Find all matching pairs!';
+        }
+        
+        function flipCard() {
+            if (!canFlip || this.classList.contains('flipped') || flippedCards.length >= 2) return;
+            
+            this.classList.add('flipped');
+            this.textContent = this.dataset.value;
+            flippedCards.push(this);
+            
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                checkForMatch();
+            }
+        }
+        
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.value === card2.dataset.value) {
+                matchedPairs++;
+                document.getElementById('gameStatus').textContent = `Matched! ${matchedPairs}/8 pairs found`;
+                flippedCards = [];
+                canFlip = true;
+                
+                if (matchedPairs === 8) {
+                    document.getElementById('gameStatus').textContent = 'Congratulations! You matched all pairs! 🎉';
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                    flippedCards = [];
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+        
+        function resetMemoryGame() {
+            initializeMemoryGame();
+        }
+        
+        // ========== LOVE METER ==========
+        const loveSlider = document.getElementById('loveSlider');
+        const meterFill = document.getElementById('meterFill');
+        const meterValue = document.getElementById('meterValue');
+        const loveMessage = document.getElementById('loveMessage');
+        
+        loveSlider.addEventListener('input', function() {
+            const value = this.value;
+            meterFill.style.width = `${value}%`;
+            meterValue.textContent = `${value}%`;
+            
+            if (value < 30) {
+                loveMessage.textContent = "I'm just getting started with my love for you!";
+            } else if (value < 60) {
+                loveMessage.textContent = "You mean so much to me!";
+            } else if (value < 90) {
+                loveMessage.textContent = "You're the most important person in my life!";
+            } else {
+                loveMessage.textContent = "You mean EVERYTHING to me! My love is infinite! ❤️";
+            }
+        });
+        
+        // Auto-fill the love meter
+        setTimeout(() => {
+            let value = 0;
+            const interval = setInterval(() => {
+                value += 1;
+                loveSlider.value = value;
+                meterFill.style.width = `${value}%`;
+                meterValue.textContent = `${value}%`;
+                
+                if (value >= 100) {
+                    clearInterval(interval);
+                    loveMessage.textContent = "You mean EVERYTHING to me! My love is infinite! ❤️";
+                } else if (value >= 90) {
+                    loveMessage.textContent = "You're the most important person in my life!";
+                }
+            }, 30);
+        }, 1000);
+        
+        // ========== CAKE CUTTING ==========
+        const cakeKnife = document.getElementById('cakeKnife');
+        const cakeCutLine = document.getElementById('cakeCutLine');
+        const flame = document.getElementById('flame');
+        const cutSound = document.getElementById('cutSound');
+        let cakeCut = false;
+        
+        // Make knife draggable
+        let isDragging = false;
+        let offsetX, offsetY;
+        
+        cakeKnife.addEventListener('mousedown', startDrag);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', stopDrag);
+        
+        // Touch support for mobile
+        cakeKnife.addEventListener('touchstart', startDragTouch);
+        document.addEventListener('touchmove', dragTouch);
+        document.addEventListener('touchend', stopDrag);
+        
+        function startDrag(e) {
+            isDragging = true;
+            const rect = cakeKnife.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            cakeKnife.style.cursor = 'grabbing';
+        }
+        
+        function startDragTouch(e) {
+            isDragging = true;
+            const touch = e.touches[0];
+            const rect = cakeKnife.getBoundingClientRect();
+            offsetX = touch.clientX - rect.left;
+            offsetY = touch.clientY - rect.top;
+            e.preventDefault();
+        }
+        
+        function drag(e) {
+            if (!isDragging) return;
+            
+            const container = document.querySelector('.cake-container');
+            const containerRect = container.getBoundingClientRect();
+            const knifeRect = cakeKnife.getBoundingClientRect();
+            
+            let x = e.clientX - containerRect.left - offsetX;
+            let y = e.clientY - containerRect.top - offsetY;
+            
+            // Constrain to container
+            x = Math.max(0, Math.min(x, containerRect.width - knifeRect.width));
+            y = Math.max(0, Math.min(y, containerRect.height - knifeRect.height));
+            
+            cakeKnife.style.left = `${x}px`;
+            cakeKnife.style.top = `${y}px`;
+            
+            // Check if knife is cutting the cake
+            if (!cakeCut && y > 100 && y < 180 && x > 50 && x < 200) {
+                cutTheCake();
+            }
+        }
+        
+        function dragTouch(e) {
+            if (!isDragging) return;
+            
+            const touch = e.touches[0];
+            const container = document.querySelector('.cake-container');
+            const containerRect = container.getBoundingClientRect();
+            const knifeRect = cakeKnife.getBoundingClientRect();
+            
+            let x = touch.clientX - containerRect.left - offsetX;
+            let y = touch.clientY - containerRect.top - offsetY;
+            
+            x = Math.max(0, Math.min(x, containerRect.width - knifeRect.width));
+            y = Math.max(0, Math.min(y, containerRect.height - knifeRect.height));
+            
+            cakeKnife.style.left = `${x}px`;
+            cakeKnife.style.top = `${y}px`;
+            
+            if (!cakeCut && y > 100 && y < 180 && x > 50 && x < 200) {
+                cutTheCake();
+            }
+            
+            e.preventDefault();
+        }
+        
+        function stopDrag() {
+            isDragging = false;
+            cakeKnife.style.cursor = 'grab';
+        }
+        
+        function cutTheCake() {
+            if (cakeCut) return;
+            
+            cakeCut = true;
+            
+            // Play cutting sound
+            cutSound.currentTime = 0;
+            cutSound.play();
+            
+            // Show cut line
+            cakeCutLine.style.display = 'block';
+            
+            // Extinguish flame
+            flame.style.opacity = '0';
+            flame.style.transition = 'opacity 1s';
+            
+            // Show confetti
+            createConfetti();
+            
+            // Disable knife
+            cakeKnife.style.cursor = 'default';
+            cakeKnife.style.opacity = '0.7';
+            
+            // Show message after delay
+            setTimeout(() => {
+                alert("🎉 Cake Cut! Now let's start 2026 together! 🎉");
+            }, 1000);
+        }
+        
+        // ========== PHOTO UPLOAD ==========
+        const photoUpload = document.getElementById('photoUpload');
+        const photoPlaceholder = document.getElementById('photoPlaceholder');
+        
+        photoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    photoPlaceholder.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '10px';
+                    photoPlaceholder.appendChild(img);
+                    
+                    // Add remove button
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'upload-btn';
+                    removeBtn.innerHTML = '<i class="fas fa-trash"></i> Remove Photo';
+                    removeBtn.style.marginTop = '10px';
+                    removeBtn.onclick = function() {
+                        photoPlaceholder.innerHTML = `
+                            <i class="fas fa-camera fa-3x"></i>
+                            <p style="margin-top: 15px;">Our Memory Frame</p>
+                            <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                                <i class="fas fa-upload"></i> Upload Our Photo
+                            </button>
+                        `;
+                    };
+                    photoPlaceholder.appendChild(removeBtn);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // ========== CONFETTI ==========
+        function createConfetti() {
+            const colors = ['#e91e63', '#6a11cb', '#2575fc', '#ffcc00', '#4CAF50'];
+            const container = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('heart');
+                confetti.innerHTML = ['❤', '✨', '🎉', '🎊', '🥳'][Math.floor(Math.random() * 5)];
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.fontSize = `${Math.random() * 20 + 10}px`;
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `floatUp ${Math.random() * 3 + 2}s linear forwards`;
+                container.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // ========== FLOATING HEARTS ==========
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.animationDelay = `${Math.random() * 15}s`;
+                heart.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                container.appendChild(heart);
+            }
+        }
+        
+        // ========== PAGE NAVIGATION ==========
+        let currentPage = 1;
+        const totalPages = 6;
+        
+        function goToPage(pageNum) {
+            if (pageNum < 1) pageNum = 1;
+            if (pageNum > totalPages) pageNum = totalPages;
+            
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            document.querySelectorAll('.dot')[currentPage - 1].classList.remove('active');
+            
+            currentPage = pageNum;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            document.querySelectorAll('.dot')[currentPage - 1].classList.add('active');
+            
+            window.scrollTo(0, 0);
+       setTimeout(() => {
+                const elements = document.querySelectorAll(`#page${currentPage} .fade-in`);
+                elements.forEach(el => {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'fadeIn 1s ease forwards';
+                    }, 10);
+                });
+            }, 100);
+        }
+        
+        function nextPage() {
+            goToPage(currentPage + 1);
+        }
+        
+        function prevPage() {
+            goToPage(currentPage - 1);
+        }
+        
+        // Navigation dots
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToPage(index + 1);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+        
+        // ========== INITIALIZE EVERYTHING ==========
+        window.onload = function() {
+            createHearts();
+            initializeMemoryGame();
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.animation = 'fadeIn 1s ease forwards';
+            });
+            
+            goToPage(1);
+        };
+    </script>
+</body>
+</html>
